@@ -83,7 +83,7 @@ BuildRequires:  sharutils
 %endif
 %endif
 Provides: bundled(libiberty)
-ExclusiveArch: %{ix86} x86_64
+ExclusiveArch: %{ix86} x86_64 %{arm}
 
 %description
 MinGW Windows cross-compiler (GCC) for C.
@@ -712,6 +712,9 @@ rm -f $RPM_BUILD_ROOT%{_bindir}/%{mingw64_target}-%{mingw64_target}-*
 
 
 %changelog
+* Thu May 23 2019 Pablo Greco <pablo@centosproject.org> - 7.2.0-2
+- Fix build on armhfp
+
 * Wed Aug 08 2018 Troy Dawson <tdawson@redhat.com> - 7.2.0-2
 - ExclusiveArch: i686, x86_64
 - Resolves: rhbz#1610008
