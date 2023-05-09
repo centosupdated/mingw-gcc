@@ -18,14 +18,14 @@
 # Run the testsuite
 %global enable_tests 0
 
-%global DATE 20220413
-%global GITREV 33917d2d6edc9112702294db6ab14b580a8d7a97
-%global gcc_version 12.0.1
+%global DATE 20220819
+%global gitrev 12a206c28987ada47b447ebd200d1fd9639c8edd
+%global gcc_version 12.2.1
 %global gcc_major 12
 
 Name:           mingw-gcc
 Version:        %{gcc_version}
-Release:        11.2%{?dist}
+Release:        4%{?dist}
 Summary:        MinGW Windows cross-compiler (GCC) for C
 
 License:        GPLv3+ and GPLv3+ with exceptions and GPLv2+ with exceptions
@@ -252,7 +252,7 @@ Requires:       ucrt64-cpp
 %if 0%{bootstrap} == 0
 Requires:       ucrt64-crt
 Requires:       ucrt64-libgcc
-Requires:       mingw64-winpthreads-static
+Requires:       ucrt64-winpthreads-static
 %endif
 
 
@@ -902,24 +902,89 @@ ln -sf %{ucrt64_bindir}/libssp-0.dll %{buildroot}%{ucrt64_libdir}/libssp.dll.a
 
 
 %changelog
-* Wed Jul 20 2022 Richard W.M. Jones <rjones@redhat.com> - 12.0.1-11.2
-- Bump release and rebuild
-  resolves: rhbz#2096010
+* Tue Nov 15 2022 Sandro Mani <manisandro@gmail.com> - 12.2.1-4
+- Fix incorrect requires
 
-* Fri May 06 2022 Richard W.M. Jones <rjones@redhat.com> - 12.0.1-11.1
-- Rebase to Fedora Rawhide
-  resolves: rhbz#2080170
+* Fri Jul 22 2022 Sandro Mani <manisandro@gmail.com> - 12.1.1-3
+- Update to 20220628 snapshot
 
-* Thu Aug 12 2021 Richard W.M. Jones <rjones@redhat.com> - 11.2.1-3
-- Rebase to gcc 11.2.1, same as Fedora Rawhide
-  resolves: rhbz#1953914
+* Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 12.1.1-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
 
-* Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 10.2.1-8
-- Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
-  Related: rhbz#1991688
+* Mon May 09 2022 Sandro Mani <manisandro@gmail.com> - 12.1.1-1
+- GCC 12.1 release
 
-* Fri Apr 16 2021 Mohan Boddu <mboddu@redhat.com> - 10.2.1-7
-- Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
+* Wed May 04 2022 Sandro Mani <manisandro@gmail.com> - 12.0.1-11
+- Rebuild for standard dll provides move to mingw-crt (bootstrap=0)
+
+* Tue May 03 2022 Sandro Mani <manisandro@gmail.com> - 12.0.1-10
+- Rebuild for standard dll provides move to mingw-crt (bootstrap=1, enable_libgomp=0)
+
+* Sun May 01 2022 Thierry Vignaud <tvignaud@redhat.com> 12.0.1-9
+- Fix missing requires on *-libgcc whose split broke building packages
+  linking with -lssp
+
+* Wed Apr 27 2022 Sandro Mani <manisandro@gmail.com> - 12.0.1-8
+- Bump
+
+* Wed Apr 27 2022 Sandro Mani <manisandro@gmail.com> - 12.0.1-7
+- Rebuild for mingw-w64-10.0.0 (bootstrap=0, enable_libgomp=1)
+
+* Tue Apr 26 2022 Sandro Mani <manisandro@gmail.com> - 12.0.1-6
+- Rebuild for mingw-w64-10.0.0 (bootstrap=0, enable_libgomp=0)
+
+* Tue Apr 26 2022 Sandro Mani <manisandro@gmail.com> - 12.0.1-5
+- Rebuild for mingw-w64-10.0.0 (bootstrap=1, enable_libgomp=0)
+
+* Tue Apr 26 2022 Sandro Mani <manisandro@gmail.com> - 12.0.1-4
+- Update to 20220413 snapshot
+- Move runtime dlls to subpackage
+
+* Wed Mar 30 2022 Sandro Mani <manisandro@gmail.com> - 12.0.1-3
+- Re-add --enable-threads=posix
+
+* Tue Mar 29 2022 Sandro Mani <manisandro@gmail.com> - 12.0.1-2
+- Drop --enable-threads=posix, it hardcodes -lpthread in the link flags and
+  breaks statically linking
+
+* Fri Mar 25 2022 Sandro Mani <manisandro@gmail.com> - 12.0.1-1
+- Update to 12.0.1 (with bootstrap=0, enable_libgomp=1)
+
+* Thu Mar 24 2022 Sandro Mani <manisandro@gmail.com> - 12.0.1-0.2
+- Update to 12.0.1 (with bootstrap=0, enable_libgomp=0)
+
+* Thu Mar 24 2022 Sandro Mani <manisandro@gmail.com> - 12.0.1-0.1
+- Update to 12.0.1 (with bootstrap=1, enable_libgomp=0)
+
+* Wed Feb 23 2022 Marc-André Lureau <marcandre.lureau@redhat.com> - 11.2.1-7
+- Add ucrt64 target (with bootstrap=0, enable_libgomp=1)
+
+* Wed Feb 23 2022 Marc-André Lureau <marcandre.lureau@redhat.com> - 11.2.1-6
+- Add ucrt64 target (with bootstrap=1, enable_libgomp=0)
+
+* Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 11.2.1-5
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
+
+* Wed Oct 20 2021 Sandro Mani <manisandro@gmail.com> - 11.2.1-4
+- Update to 11.2.1 20211019 snapshot
+
+* Fri Jul 30 2021 Sandro Mani <manisandro@gmail.com> - 11.2.1-3
+- Update to 11.2.1
+
+* Thu Jul 22 2021 Fedora Release Engineering <releng@fedoraproject.org> - 11.1.1-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
+* Fri Jul 09 2021 Sandro Mani <manisandro@gmail.com> - 11.1.1-1
+- Update to 11.1.1 (full build)
+
+* Thu Jul 08 2021 Sandro Mani <manisandro@gmail.com> - 11.1.1-0.2
+- Update to 11.1.1 (bootstrap 2)
+
+* Thu Jul 08 2021 Sandro Mani <manisandro@gmail.com> - 11.1.1-0.1
+- Update to 11.1.1 (bootstrap)
+
+* Mon Apr 26 2021 Sandro Mani <manisandro@gmail.com> - 10.3.1-1
+- Update to 10.3.1
 
 * Thu Jan 28 2021 Richard W.M. Jones <rjones@redhat.com> - 10.2.1-6
 - Bump and rebuild for s390.
